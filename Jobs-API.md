@@ -45,7 +45,7 @@ Begin by importing the `jobutil` library and creating a new job instance:
 
 ``` 
 
-You can use the `most_recent` method to return a unix timestamp from the last successful job run:
+Assuming you've run this job successfully in the past, you can use the `most_recent` method to return a unix timestamp from the last successful job run:
 
 ```python
 >>> job.most_recent()
