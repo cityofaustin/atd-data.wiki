@@ -27,7 +27,6 @@ The test instance is available at http://transportation-data-test.austintexas.io
 |`source` | TEXT NOT NULL | The name source database of the ETL job.
 |`destination` | TEXT NOT NULL | The name of the destination database of the ETL job
 
-
 ## Python Example
 
 We've written a Python utility to interact with the jobs interface. It's included in our [transportation-data-utils (tdutils)](http://github.com/cityofaustin/transportation-data-utils) pacakge. `tdutils` requires Python 3 and can be installed with `$ pip install tdutils`.
