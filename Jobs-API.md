@@ -53,7 +53,7 @@ You can use the `most_recent` method to return a unix timestamp from the last su
 # 2018-06-17T16:20:05+00:00
 ```
 
-Now register your new job. The API returns a JSON representation of newly created job record:
+Now, register your new job with `job.stat()`. The API returns a JSON representation of newly created job record:
 ```python
 >>> job.start()
 
