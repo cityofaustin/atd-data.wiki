@@ -16,7 +16,7 @@ The test instance is available at http://transportation-data-test.austintexas.io
 ## Field Definitions:
 
 |Fieldname | Field Type | Description
-|-------------:|-------------:|-------------:|
+|:-------------|:-------------|:-------------|
 |id | SERIAL PRIMARY KEY | System-generated incremental ID
 |name | TEXT NOT NULL | Name descriptor of the job which uniquely identifies the ETL job
 |start_date | TIMESTAMP WITH TIME ZONE NOT NULL | The job's start datetime
