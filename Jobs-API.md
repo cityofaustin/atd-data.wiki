@@ -31,14 +31,58 @@ The test instance is available at http://transportation-data-test.austintexas.io
 
 We've written a Python utility to interact with the jobs interface. It's included in our [transportation-data-utils (tdutils)](http://github.com/cityofaustin/transportation-data-utils) pacakge. `tdutils` requires Python 3 and can be installed with `$ pip install tdutils`.
 
-```python
-from tdutils import jobutil
+Begin by importing the `jobutil` library and creating a new job instance: 
 
-job = jobutil.Job(
-    name='my_etl_job',
-    url='http://transportationd-data-test.austintexas.io',
-    source='inventory_system',
-    destination='data_warehouse',
-    auth='secret-json-web-token-issued-by-admin')
+```python
+>>> from tdutils import jobutil
+
+>>> job = jobutil.Job(
+        name='my_etl_job',
+        url='http://transportationd-data-test.austintexas.io',
+        source='inventory_system',
+        destination='data_warehouse',
+        auth='secret-json-web-token-issued-by-admin')
 
 ``` 
+
+You can use the `most_recent` method to return a unix timestamp from the last successful job run:
+
+```python
+>>> job.most_recent()
+1529252405
+# 2018-06-17T16:20:05+00:00
+```
+
+Now register your new job with jobs API. The API returns a JSON representation of newly created job record:
+```python
+>>> job.start()
+
+{'destination': 'data_warehouse',
+ 'end_date': None,
+ 'id': 31801,
+ 'message': None,
+ 'name': 'my_etl_job',
+ 'records_processed': None,
+ 'source': 'inventory_system',
+ 'start_date': '2018-06-17T17:18:53+00:00',
+ 'status': 'in_progress'}
+```
+
+We have successfuly registered a new job. Note that the status was automatically set to `in_progress`. If we were to call `job.most_recent()` again, the results are the same as before, because the status of current job is not `successful`:
+
+```python
+>>> job.most_recent()
+1529252405
+# 2018-06-17T16:20:05+00:00
+```
+
+
+
+
+
+
+
+
+
+
+
