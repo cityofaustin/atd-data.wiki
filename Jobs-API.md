@@ -38,7 +38,7 @@ Begin by importing the `jobutil` library and creating a new job instance:
 
 >>> job = jobutil.Job(
         name='my_etl_job',
-        url='http://transportation-data-test.austintexas.io',
+        url='http://transportation-data-test.austintexas.io/jobs',
         source='inventory_system',
         destination='data_warehouse',
         auth='secret-json-web-token-issued-by-admin')
