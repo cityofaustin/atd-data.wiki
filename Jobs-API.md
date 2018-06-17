@@ -53,7 +53,7 @@ You can use the `most_recent` method to return a unix timestamp from the last su
 # 2018-06-17T16:20:05+00:00
 ```
 
-Now, register your new job with `job.stat()`. The API returns a JSON representation of newly created job record:
+Now, register your new job with `job.start()`. The API returns a JSON representation of newly created job record:
 ```python
 >>> job.start()
 
@@ -100,13 +100,14 @@ Note that the end_date was populated automatically. Because the job was successf
 # 2018-06-17T17:18:53+00:00'
 ```
 
+You should also register job failures. The `errror` result is availabe for such purposes:
 
-
-
-
-
-
-
+```python
+try:
+    # do ETL stuff
+except psycopg2.DatabaseError as e:
+    job.result('error', records_processed=0, message='A database error occured.')
+```
 
 
 
