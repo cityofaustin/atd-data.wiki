@@ -53,7 +53,7 @@ Assuming you've run this job successfully in the past, you can use the `most_rec
 # 2018-06-17T16:20:05+00:00
 ```
 
-Now, register your new job with `job.start()`. The API returns a JSON representation of newly created job record:
+Register your new job with `job.start()`. The API returns a JSON representation of newly created job record:
 ```python
 >>> job.start()
 
