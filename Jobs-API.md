@@ -8,9 +8,10 @@ The typical ETL workflow using the Job API is:
 
 3. At the completion of your ETL job, register the successful outcome with the Job API.
 
+
 ## Querying the API
 
-The test instance is available at http://transportation-data-test.austintexas.io/jobs, and it can queried using any PostGREST route, as described in the [PostgREST documentation](http://postgrest.org/en/v5.0/api.html). 
+The test instance is available at http://transportation-data-test.austintexas.io/jobs, and it can be queried using any PostGREST route, as described in the [PostgREST documentation](http://postgrest.org/en/v5.0/api.html). 
 
 ## Field Definition:
 
@@ -108,6 +109,3 @@ try:
 except psycopg2.DatabaseError as e:
     job.result('error', records_processed=0, message='A database error occured.')
 ```
-
-
-
