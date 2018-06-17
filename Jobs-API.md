@@ -17,15 +17,15 @@ The test instance is available at http://transportation-data-test.austintexas.io
 
 |Fieldname | Field Type | Description
 |:-------------|:-------------|:-------------|
-|id | SERIAL PRIMARY KEY | System-generated incremental ID
-|name | TEXT NOT NULL | Name descriptor of the job which uniquely identifies the ETL job
-|start_date | TIMESTAMP WITH TIME ZONE NOT NULL | The job's start datetime
-|end_date | TIMESTAMP WITH TIME ZONE | The job's end datetime
-|message | TEXT | Optional message
-|status | TEXT NOT NULL | The status of the ETL job. Use 'in_progress', 'success', or 'error' 
-|records_processed | INTEGER | The number of records processed by the job.
-|source | TEXT NOT NULL | The name source database of the ETL job.
-|destination | TEXT NOT NULL | The name of the destination database of the ETL job
+|`id` | SERIAL PRIMARY KEY | System-generated incremental ID
+|`name` | TEXT NOT NULL | Name descriptor of the job which uniquely identifies the ETL job
+|`start_date` | TIMESTAMP WITH TIME ZONE NOT NULL | The job's start datetime
+|`end_date` | TIMESTAMP WITH TIME ZONE | The job's end datetime
+|`message` | TEXT | Optional message
+|`status` | TEXT NOT NULL | The status of the ETL job. Use 'in_progress', 'success', or 'error' 
+|`records_processed` | INTEGER | The number of records processed by the job.
+|`source` | TEXT NOT NULL | The name source database of the ETL job.
+|`destination` | TEXT NOT NULL | The name of the destination database of the ETL job
 
 
 ## Python Example
