@@ -2,7 +2,7 @@ The Jobs API is a tool for logging the outcome of ETL scripting jobs. It is desi
 
 The typical ETL workflow using the Job API is:
 
-1. At the beginning of your ETL job, query the Job API to retrieve the timestamp of the last time your script ran successfully.
+1. At the beginning of your ETL job, query the Job API to retrieve the timestamp of the last time your job ran successfully.
 
 2. Use this timestamp as a temporal filter to extract new/modifed records from the source database.
 
@@ -53,7 +53,7 @@ You can use the `most_recent` method to return a unix timestamp from the last su
 # 2018-06-17T16:20:05+00:00
 ```
 
-Now register your new job with jobs API. The API returns a JSON representation of newly created job record:
+Now register your new job. The API returns a JSON representation of newly created job record:
 ```python
 >>> job.start()
 
@@ -68,12 +68,36 @@ Now register your new job with jobs API. The API returns a JSON representation o
  'status': 'in_progress'}
 ```
 
-We have successfuly registered a new job. Note that the status was automatically set to `in_progress`. If we were to call `job.most_recent()` again, the results are the same as before, because the status of current job is not `successful`:
+We have successfuly registered a new job. Note that the status was automatically set to `in_progress`. If we were to call `job.most_recent()` again, the results are the same as before, because the status of current job is not `success`:
 
 ```python
 >>> job.most_recent()
 1529252405
 # 2018-06-17T16:20:05+00:00
+```
+
+From here, continue your ETL process as needed. When your ETL is complete, use `job.result()` to update your job status accordingly. Again, a JSON representation of the job record is returned:
+
+```python
+>>> job.result('success', records_processed=503)  #  records_processed is optional, but preferred
+
+{'destination': 'data_warehouse',
+ 'end_date': '2018-06-17T17:35:08+00:00',
+ 'id': 31801,
+ 'message': None,
+ 'name': 'my_etl_job',
+ 'records_processed': 503,
+ 'source': 'inventory_system',
+ 'start_date': '2018-06-17T17:18:53+00:00',
+ 'status': 'success'}
+```
+
+Note that the end_date was populated automatically. Because the job was successful, calling `job.most_recent()` returns the timestamp of our current job:
+
+```python
+>>> job.most_recent()
+1529256005
+# 2018-06-17T17:18:53+00:00'
 ```
 
 
